@@ -1,39 +1,56 @@
-function Sidebar({ darkMode }) {
+import { useContext } from "react"
+
+import { ThemeContext } from "../../context/ThemeContext"
+
+function Sidebar() {
+  const { darkMode } =
+    useContext(ThemeContext)
+
   const menuItems = [
     "Dashboard",
+    "Creators",
     "Analytics",
-    "Content",
-    "Users",
     "Messages",
     "Settings",
   ]
 
   return (
     <aside
-      className={`w-64 min-h-screen p-6 hidden md:block ${
-        darkMode
-          ? "bg-black text-white"
+      className={`w-[250px] min-h-screen p-6 transition-all duration-300 ${darkMode
+          ? "bg-gray-800 text-white"
           : "bg-white text-black"
-      }`}
+        }`}
     >
-      <h1 className="text-3xl font-bold mb-10">
-        CreatorHub
-      </h1>
+      {/* Logo */}
+      <div className="mb-10">
+        <h1 className="text-3xl font-bold text-blue-500">
+          CreatorHub
+        </h1>
 
-      <ul className="space-y-4">
-        {menuItems.map((item) => (
-          <li
-            key={item}
-            className={`p-3 rounded-xl cursor-pointer transition-all duration-300 hover:translate-x-2 ${
-              darkMode
-                ? "hover:bg-gray-800"
-                : "hover:bg-gray-100"
+        <p
+          className={`text-sm mt-2 ${darkMode
+              ? "text-gray-300"
+              : "text-gray-500"
             }`}
+        >
+          Creator Management Platform
+        </p>
+      </div>
+
+      {/* Menu */}
+      <nav className="space-y-3">
+        {menuItems.map((item) => (
+          <div
+            key={item}
+            className={`p-3 rounded-xl cursor-pointer transition-all duration-300 hover:translate-x-1 ${darkMode
+                ? "hover:bg-gray-700"
+                : "hover:bg-gray-100"
+              }`}
           >
             {item}
-          </li>
+          </div>
         ))}
-      </ul>
+      </nav>
     </aside>
   )
 }

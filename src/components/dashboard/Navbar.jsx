@@ -1,27 +1,37 @@
+import { useContext } from "react"
+
 import Button from "../ui/Button"
 
-function Navbar({
-  darkMode,
-  setDarkMode,
-}) {
+import { ThemeContext } from "../../context/ThemeContext"
+
+function Navbar() {
+  const { darkMode, setDarkMode } =
+    useContext(ThemeContext)
+
   return (
     <nav
-      className={`flex items-center justify-between p-5 rounded-2xl shadow ${
-        darkMode
-          ? "bg-gray-800 text-white"
-          : "bg-white text-black"
-      }`}
+      className={`flex items-center justify-between p-5 rounded-2xl shadow transition-all duration-300 ${darkMode
+        ? "bg-gray-800 text-white"
+        : "bg-white text-black"
+        }`}
     >
+      {/* Left */}
       <div>
         <h2 className="text-2xl font-bold">
           Creator Dashboard
         </h2>
 
-        <p className="text-sm text-gray-500 mt-1">
-          Manage your content & audience
+        <p
+          className={`text-sm mt-1 ${darkMode
+            ? "text-gray-300"
+            : "text-gray-500"
+            }`}
+        >
+          Manage creators, analytics & content
         </p>
       </div>
 
+      {/* Right */}
       <div className="flex gap-3">
         <Button
           text={

@@ -1,39 +1,40 @@
-function NotificationDropdown({
-  darkMode,
-}) {
+import { useContext } from "react"
+import { ThemeContext } from "../../context/ThemeContext"
+
+function NotificationDropdown() {
+  const { darkMode } = useContext(ThemeContext)
+
   const notifications = [
-    "New subscriber joined",
-    "Your post reached 10K views",
-    "New message received",
-    "New collaboration request",
+    "Rahul uploaded a new video",
+    "Priya gained 2K followers",
+    "Ankit received sponsorship approval",
+    "Neha reached 150K followers",
   ]
 
   return (
     <div
-      className={`p-5 rounded-2xl shadow hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 ${
-        darkMode
+      className={`rounded-2xl p-6 shadow transition-all duration-300 ${darkMode
           ? "bg-gray-800 text-white"
           : "bg-white text-black"
-      }`}
+        }`}
     >
-      <h2 className="text-xl font-bold mb-4">
-        Notifications
+      <h2 className="text-2xl font-bold mb-5">
+        Creator Activity
       </h2>
 
-      <ul className="space-y-3">
-        {notifications.map((item) => (
-          <li
-            key={item}
-            className={`border-b pb-3 cursor-pointer hover:px-3 hover:rounded-lg transition-all duration-300 ${
-              darkMode
-                ? "hover:bg-gray-700 border-gray-700"
-                : "hover:bg-gray-100 border-gray-200"
-            }`}
+      <div className="space-y-4">
+        {notifications.map((item, index) => (
+          <div
+            key={index}
+            className={`p-3 rounded-lg transition-all duration-300 hover:scale-[1.01] ${darkMode
+                ? "hover:bg-gray-700"
+                : "hover:bg-gray-100"
+              }`}
           >
             {item}
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   )
 }

@@ -1,32 +1,23 @@
-function StatsCard({
-  title,
-  value,
-  growth,
-  darkMode,
-}) {
+import { useContext } from "react"
+import { ThemeContext } from "../../context/ThemeContext"
+
+function StatsCard({ title, value, growth }) {
+  const { darkMode } = useContext(ThemeContext)
+
   return (
     <div
-      className={`p-6 rounded-2xl shadow transition-all duration-300 cursor-pointer hover:-translate-y-2 hover:scale-105 hover:shadow-2xl ${
-        darkMode
-          ? "bg-gray-800 text-white hover:bg-gray-700"
-          : "bg-white text-black hover:bg-gray-50"
-      }`}
-    >
-      <h3
-        className={`text-sm font-medium ${
-          darkMode
-            ? "text-gray-300"
-            : "text-gray-500"
+      className={`rounded-2xl p-6 shadow transition-all duration-3000  hover:scale-[1.02] ${darkMode
+          ? "bg-gray-800 text-white"
+          : "bg-white text-black"
         }`}
-      >
-        {title}
-      </h3>
+    >
+      <p className="text-sm opacity-70">{title}</p>
 
-      <h1 className="text-4xl font-bold mt-3">
+      <h2 className="text-3xl font-bold mt-2">
         {value}
-      </h1>
+      </h2>
 
-      <p className="text-green-500 mt-3 font-semibold">
+      <p className="text-green-500 mt-2 font-medium">
         {growth}
       </p>
     </div>
