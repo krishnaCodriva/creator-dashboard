@@ -31,8 +31,16 @@ function ProfileCard({ darkMode }) {
             Frontend Developer
           </p>
 
-          <div className="mt-2">
-            <Badge text="Pro Creator" />
+          <div className="mt-2 flex gap-2">
+            <Badge
+              text="Pro Creator"
+              type="success"
+            />
+
+            <Badge
+              text="Verified"
+              type="info"
+            />
           </div>
         </div>
       </div>

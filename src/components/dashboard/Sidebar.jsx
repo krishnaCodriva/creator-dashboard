@@ -1,15 +1,22 @@
-function Sidebar() {
+function Sidebar({ darkMode }) {
   const menuItems = [
     "Dashboard",
     "Analytics",
     "Content",
+    "Users",
     "Messages",
     "Settings",
   ]
 
   return (
-    <aside className="w-64 min-h-screen bg-black text-white p-5">
-      <h1 className="text-2xl font-bold mb-10">
+    <aside
+      className={`w-64 min-h-screen p-6 hidden md:block ${
+        darkMode
+          ? "bg-black text-white"
+          : "bg-white text-black"
+      }`}
+    >
+      <h1 className="text-3xl font-bold mb-10">
         CreatorHub
       </h1>
 
@@ -17,7 +24,11 @@ function Sidebar() {
         {menuItems.map((item) => (
           <li
             key={item}
-            className="hover:bg-gray-800 p-3 rounded-lg cursor-pointer transition"
+            className={`p-3 rounded-xl cursor-pointer transition-all duration-300 hover:translate-x-2 ${
+              darkMode
+                ? "hover:bg-gray-800"
+                : "hover:bg-gray-100"
+            }`}
           >
             {item}
           </li>

@@ -6,7 +6,7 @@ function StatsCard({
 }) {
   return (
     <div
-      className={`p-6 rounded-2xl shadow transition-all duration-300 cursor-pointer transform hover:-translate-y-2 hover:scale-105 hover:shadow-2xl ${
+      className={`p-6 rounded-2xl shadow transition-all duration-300 cursor-pointer hover:-translate-y-2 hover:scale-105 hover:shadow-2xl ${
         darkMode
           ? "bg-gray-800 text-white hover:bg-gray-700"
           : "bg-white text-black hover:bg-gray-50"

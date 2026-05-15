@@ -5,6 +5,7 @@ function NotificationDropdown({
     "New subscriber joined",
     "Your post reached 10K views",
     "New message received",
+    "New collaboration request",
   ]
 
   return (

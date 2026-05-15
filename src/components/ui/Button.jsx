@@ -17,7 +17,7 @@ function Button({
   return (
     <button
       onClick={onClick}
-      className={`px-4 py-2 rounded-xl transition-all duration-300 ${styles[variant]}`}
+      className={`px-4 py-2 rounded-xl font-medium transition-all duration-300 hover:scale-105 ${styles[variant]}`}
     >
       {text}
     </button>

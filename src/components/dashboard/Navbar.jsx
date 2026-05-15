@@ -6,17 +6,23 @@ function Navbar({
 }) {
   return (
     <nav
-      className={`flex items-center justify-between shadow p-5 rounded-xl ${
+      className={`flex items-center justify-between p-5 rounded-2xl shadow ${
         darkMode
           ? "bg-gray-800 text-white"
           : "bg-white text-black"
       }`}
     >
-      <h2 className="text-2xl font-bold">
-        Dashboard
-      </h2>
+      <div>
+        <h2 className="text-2xl font-bold">
+          Creator Dashboard
+        </h2>
 
-      <div className="flex gap-4">
+        <p className="text-sm text-gray-500 mt-1">
+          Manage your content & audience
+        </p>
+      </div>
+
+      <div className="flex gap-3">
         <Button
           text={
             darkMode
